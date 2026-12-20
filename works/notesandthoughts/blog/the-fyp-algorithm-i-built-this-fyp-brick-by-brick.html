@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-G99Q8NN92D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-G99Q8NN92D');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The FYP Algorithm: I Built This FYP Brick by Brick. Or Did I? | Colin John</title>
+  <link rel="canonical" href="https://colinjanoshegyi.com/works/notesandthoughts/blog/the-fyp-algorithm-i-built-this-fyp-brick-by-brick" />
+  <meta name="description" content="A reflection on personalized feeds, digital rabbit holes, and how algorithms might be shaping our interests more than we realize." />
+  <meta name="keywords" content="FYP algorithm, personalized feeds, recommendation algorithms, social media, digital culture, digital rabbit holes, algorithmic feeds, online interests, attention, Colin John" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:title" content="The FYP Algorithm: I Built This FYP Brick by Brick. Or Did I?" />
+  <meta property="og:description" content="A reflection on personalized feeds, digital rabbit holes, and how algorithms might be shaping our interests more than we realize." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://colinjanoshegyi.com/works/notesandthoughts/blog/the-fyp-algorithm-i-built-this-fyp-brick-by-brick" />
+  <meta property="og:image" content="https://colinjanoshegyi.com/assets/preview.png" />
+  <meta property="article:published_time" content="2026-12-20" />
+  <meta property="article:modified_time" content="2026-12-20" />
+  <meta property="article:author" content="Colin John" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The FYP Algorithm: I Built This FYP Brick by Brick. Or Did I?" />
+  <meta name="twitter:description" content="A reflection on personalized feeds, digital rabbit holes, and how algorithms might be shaping our interests more than we realize." />
+  <meta name="twitter:image" content="https://colinjanoshegyi.com/assets/preview.png" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/pdf/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../../../assets/pdf/favicon-16x16.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --white: #fff;
+      --paper: #f7f6f3;
+      --ink: #111;
+      --body-ink: #303030;
+      --mid: #707070;
+      --soft: #a4a19b;
+      --border: rgba(17,17,17,.11);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Outfit', system-ui, sans-serif;
+      --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: auto; }
+    body { background: var(--white); color: var(--ink); font-family: var(--sans); font-weight: 300; line-height: 1.7; overflow-x: clip; }
+    img, svg, iframe { display: block; max-width: 100%; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    ::selection { color: var(--white); background: var(--ink); }
+
+    .skip-link {
+      position: fixed; top: .75rem; left: .75rem; z-index: 10000;
+      padding: .65rem 1rem; background: var(--ink); color: var(--white);
+      font: 500 .75rem var(--sans); text-decoration: none; border-radius: 2px;
+      transform: translateY(-160%); transition: transform .2s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    #progress { position: fixed; inset: 0 auto auto 0; width: 0; height: 2px; background: var(--ink); z-index: 1000; transform-origin: left; }
+
+    #cursor-dot, #cursor-ring {
+      position: fixed; top: 0; left: 0; border-radius: 50%; pointer-events: none;
+      z-index: 999; transform: translate(-50%, -50%);
+    }
+    #cursor-dot { width: 5px; height: 5px; background: var(--ink); }
+    #cursor-ring {
+      width: 34px; height: 34px; border: 1px solid rgba(17,17,17,.28);
+      transition: width .35s var(--ease-out-expo), height .35s var(--ease-out-expo), border-color .3s, background .3s;
+    }
+    #cursor-ring.hover { width: 54px; height: 54px; border-color: var(--ink); background: rgba(17,17,17,.035); }
+    @media (hover: none), (pointer: coarse) { #cursor-dot, #cursor-ring { display: none; } }
+
+    /* Site navigation */
+    #header {
+      position: fixed; inset: 0 0 auto; z-index: 200; height: 88px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; background: transparent;
+      transition: height .45s var(--ease-out-expo), background .35s ease, box-shadow .35s ease;
+    }
+    #header.scrolled {
+      height: 64px; background: rgba(255,255,255,.94);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .header-logo { font: 400 1.45rem var(--serif); letter-spacing: .03em; text-decoration: none; }
+    .header-nav { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 2.5rem); }
+    .header-nav a { color: var(--mid); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; transition: color .25s ease; }
+    .header-nav a:hover { color: var(--ink); }
+    .header-nav .cta-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: .75rem 1.35rem; border-radius: 100px; background: var(--ink); color: var(--white);
+      font-size: .66rem; letter-spacing: .13em; white-space: nowrap;
+      transition: transform .3s var(--ease-out-expo), box-shadow .3s ease;
+    }
+    .header-nav .cta-btn:hover { color: var(--white); transform: translateY(-2px); box-shadow: 0 7px 20px rgba(17,17,17,.14); }
+
+    /* Homepage-style mobile navigation */
+    .mobile-menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      z-index: 300;
+      position: relative;
+    }
+    .mobile-menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--ink);
+      transition: transform .35s var(--ease-out-expo), opacity .25s ease;
+    }
+    .mobile-menu-toggle.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .mobile-menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .mobile-menu-toggle.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    #mobileMenu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      padding: 88px 6vw 2.25rem;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(17,17,17,.08);
+      transform: translateY(-100%);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform .55s var(--ease-out-expo), visibility 0s linear .55s;
+    }
+    #mobileMenu.open {
+      transform: translateY(0);
+      visibility: visible;
+      pointer-events: auto;
+      transition: transform .55s var(--ease-out-expo), visibility 0s;
+    }
+    .mobile-menu-link {
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 1rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .mobile-menu-link:nth-last-of-type(2) { border-bottom: 0; }
+    .mobile-menu-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      margin-top: 1.5rem;
+      padding: 1rem 1.5rem;
+      border: 0;
+      border-radius: 100px;
+      background: var(--ink);
+      color: var(--white) !important;
+      font-size: .8rem;
+      letter-spacing: .14em;
+    }
+    body.menu-open { overflow: hidden; }
+
+    /* Article masthead */
+    .article-header {
+      position: relative; border-bottom: 1px solid var(--border);
+      padding: clamp(9.5rem, 17vh, 13rem) 5vw 3.6rem;
+    }
+    .article-header-inner { width: min(100%, 1080px); margin: 0 auto; }
+    .article-back {
+      display: inline-flex; align-items: center; gap: .65rem; margin-bottom: 2.7rem;
+      color: var(--mid); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase;
+      text-decoration: none; transition: color .25s ease, gap .25s var(--ease-out-expo);
+    }
+    .article-back:hover { color: var(--ink); gap: .95rem; }
+    .article-meta {
+      display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1.15rem;
+      margin-bottom: 1.65rem; color: var(--mid); font-size: .64rem;
+      letter-spacing: .15em; text-transform: uppercase;
+    }
+    .article-tag { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 100px; padding: .22rem .7rem; font-size: .58rem; letter-spacing: .11em; }
+    .read-time { color: var(--soft); }
+    .article-title { max-width: 1000px; display: grid; gap: .08em; font-family: var(--serif); font-weight: 300; letter-spacing: -.035em; }
+    .title-main { display: block; font-size: clamp(3.5rem, 7.2vw, 6.6rem); line-height: .98; }
+    .title-second { display: block; max-width: 960px; font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.12; letter-spacing: -.025em; }
+    .title-second em { font-weight: 300; }
+    .article-subtitle {
+      max-width: 58ch; margin-top: 1.5rem; color: var(--mid);
+      font-size: clamp(1rem, 1.35vw, 1.15rem); line-height: 1.75; font-weight: 300;
+    }
+    .header-footnote {
+      display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.15rem; padding-top: 1rem;
+      border-top: 1px solid var(--border); color: var(--soft); font-size: .56rem; letter-spacing: .17em;
+    }
+
+    /* Reading column */
+    .article-layout { padding: clamp(3.5rem, 7vw, 6.5rem) 5vw 9rem; }
+    .article-body { width: min(100%, 720px); min-width: 0; margin: 0 auto; counter-reset: article-section; overflow-wrap: break-word; }
+    .article-body p {
+      margin: 0 0 1.55rem; color: var(--body-ink);
+      font-size: 1.045rem; line-height: 1.92; font-weight: 300;
+    }
+    .article-body .article-lede { margin-top: 2.65rem; font-size: 1.12rem; line-height: 1.9; }
+    .article-lede::first-letter {
+      float: left; margin: .08em .12em 0 0; color: var(--ink);
+      font: 300 4.35rem/.78 var(--serif);
+    }
+
+    /* Opening epigraph */
+    .opening-quote {
+      position: relative; margin: 0 0 2.8rem; padding: 1.65rem 2rem 1.55rem;
+      background: var(--paper); border: 1px solid rgba(17,17,17,.045);
+    }
+    .opening-quote-topline { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--soft); font-size: .58rem; letter-spacing: .18em; }
+    .brick-mark { display: grid; grid-template-columns: repeat(3, 13px); grid-auto-rows: 5px; gap: 3px; opacity: .65; }
+    .brick-mark i { display: block; background: #bcb9b2; }
+    .brick-mark i:nth-child(4) { grid-column: 1 / 2; }
+    .brick-mark i:nth-child(5) { grid-column: 2 / 3; }
+    .brick-mark i:nth-child(6) { grid-column: 3 / 4; }
+    .opening-quote blockquote {
+      margin: 1.3rem 0 .75rem; color: var(--ink);
+      font: 300 clamp(2rem, 4vw, 3rem)/1.12 var(--serif); letter-spacing: -.02em;
+    }
+    .opening-quote figcaption { color: var(--mid); font-size: .77rem; line-height: 1.6; }
+
+    /* Section rhythm */
+    .article-body h2 {
+      display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); gap: 1rem;
+      align-items: start; margin: 4.8rem 0 1.35rem; color: var(--ink);
+      font: 400 clamp(1.85rem, 3.2vw, 2.55rem)/1.12 var(--serif); letter-spacing: -.018em;
+      counter-increment: article-section;
+    }
+    .article-body h2::before {
+      content: "0" counter(article-section);
+      padding-top: .55rem; color: var(--soft); font: 400 .61rem/1 var(--sans); letter-spacing: .12em;
+    }
+    .article-body h3 { margin: 2.5rem 0 .8rem; color: var(--ink); font: 500 .9rem var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+    .article-body ul, .article-body ol { margin: 0 0 1.75rem; padding-left: 1.5rem; }
+    .article-body li { margin-bottom: .6rem; color: var(--body-ink); font-size: 1.04rem; line-height: 1.85; }
+    .article-body a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(17,17,17,.3); text-underline-offset: 3px; transition: text-decoration-color .25s ease; }
+    .article-body a:hover { text-decoration-color: var(--ink); }
+    .article-body hr { margin: 3rem 0; border: 0; border-top: 1px solid var(--border); }
+    .article-pull {
+      margin: 2.7rem 0 2.9rem !important; padding: .2rem 0 .2rem 1.5rem;
+      border-left: 1px solid var(--ink); color: var(--ink) !important;
+      font: 300 clamp(1.55rem, 2.6vw, 2.05rem)/1.35 var(--serif) !important;
+      letter-spacing: -.012em;
+    }
+
+    .movement-break { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 3.7rem 0; color: var(--soft); font: 400 1.05rem var(--serif); letter-spacing: .4em; user-select: none; }
+    .movement-break::before, .movement-break::after { content: ""; width: 3.5rem; height: 1px; background: var(--border); }
+
+    /* Article footer and navigation */
+    .article-tags { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; margin-top: 3.7rem; padding-top: 1.8rem; border-top: 1px solid var(--border); }
+    .article-tags-label { margin-right: .25rem; color: var(--mid); font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; }
+    .article-tags a { padding: .33rem .8rem; border: 1px solid var(--border); border-radius: 100px; color: var(--mid); font-size: .62rem; letter-spacing: .09em; text-transform: uppercase; text-decoration: none; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+    .article-tags a:hover { border-color: var(--ink); background: var(--ink); color: var(--white); }
+    .article-nav { display: flex; justify-content: space-between; gap: 2rem; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .article-nav-link { display: flex; flex-direction: column; gap: .4rem; max-width: 48%; text-decoration: none; }
+    .article-nav-label { color: var(--mid); font-size: .6rem; letter-spacing: .15em; text-transform: uppercase; }
+    .article-nav-title { color: var(--ink); font: 400 1.2rem var(--serif); transition: opacity .25s ease; }
+    .article-nav-link:hover .article-nav-title { opacity: .55; }
+    .article-nav-link.right { margin-left: auto; text-align: right; }
+
+    footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
+      padding: 2.25rem 5vw; border-top: 1px solid var(--border);
+    }
+    footer p { color: var(--mid); font-size: .68rem; letter-spacing: .04em; }
+    footer a { color: var(--mid); text-decoration: none; transition: color .2s ease; }
+    footer a:hover { color: var(--ink); }
+
+    /* Tablet and phone layouts */
+    @media (max-width: 760px) {
+      #header { height: 72px; padding-inline: 6vw; }
+      #header.scrolled { height: 60px; }
+      .article-header { padding: 7.2rem 6vw 2rem; }
+      .article-back { margin-bottom: 1.8rem; }
+      .article-meta { gap: .55rem .8rem; margin-bottom: 1.35rem; font-size: .58rem; letter-spacing: .12em; }
+      .article-tag { padding: .18rem .58rem; font-size: .54rem; }
+      .title-main { font-size: clamp(2.75rem, 11vw, 4.6rem); line-height: 1; }
+      .title-second { margin-top: .16rem; font-size: clamp(1.72rem, 6.2vw, 2.65rem); line-height: 1.13; }
+      .article-subtitle { max-width: 48ch; margin-top: 1.05rem; font-size: .96rem; line-height: 1.65; }
+      .header-footnote { margin-top: 2rem; padding-top: .8rem; font-size: .49rem; letter-spacing: .12em; }
+      .article-layout { padding: 2.5rem 6vw 5.5rem; }
+      .article-body p { margin-bottom: 1.35rem; font-size: 1rem; line-height: 1.82; }
+      .article-body .article-lede { margin-top: 1.9rem; font-size: 1.055rem; line-height: 1.8; }
+      .article-lede::first-letter { font-size: 3.85rem; }
+      .opening-quote { margin-bottom: 2.1rem; padding: 1.25rem 1.2rem 1.15rem; }
+      .opening-quote blockquote { margin-top: 1rem; font-size: clamp(1.85rem, 8vw, 2.45rem); }
+      .opening-quote figcaption { max-width: 36ch; font-size: .72rem; }
+      .article-body h2 { grid-template-columns: 1.55rem minmax(0,1fr); gap: .7rem; margin: 3.65rem 0 1.05rem; font-size: clamp(1.7rem, 7vw, 2.15rem); line-height: 1.14; }
+      .article-body h2::before { padding-top: .48rem; font-size: .55rem; }
+      .article-pull { margin: 2.1rem 0 2.25rem !important; padding-left: 1rem; font-size: 1.55rem !important; }
+      .movement-break { margin: 2.65rem 0; font-size: .95rem; }
+      .movement-break::before, .movement-break::after { width: 2.1rem; }
+      .article-tags { gap: .55rem; margin-top: 2.8rem; }
+      .article-tags a { font-size: .57rem; padding: .3rem .65rem; }
+      .article-nav { margin-top: 2.5rem; padding-top: 1.5rem; }
+      footer { align-items: flex-start; flex-direction: column; padding: 1.8rem 6vw; }
+    }
+
+    @media (max-width: 680px) {
+      #header { height: 72px; padding-inline: 5vw; }
+      #header.scrolled { height: 56px; }
+      .header-nav { display: none; }
+      .mobile-menu-toggle { display: flex; }
+      #mobileMenu { padding-top: 88px; }
+    }
+
+    @media (max-width: 380px) {
+      .article-header { padding-top: 6.65rem; }
+      .title-main { font-size: 2.55rem; }
+      .title-second { font-size: 1.65rem; }
+      .header-footnote { flex-direction: column; gap: .3rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  .breadcrumbs{margin:0 0 1.35rem;color:var(--soft);font-size:.65rem;letter-spacing:.05em}.breadcrumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .65rem;list-style:none}.breadcrumbs li+li::before{content:"/";margin-right:.65rem;color:var(--soft)}.breadcrumbs a{color:var(--mid);text-decoration:none}.breadcrumbs [aria-current=page]{color:var(--ink)}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#article-content">Skip to article</a>
+  <div id="progress" aria-hidden="true"></div>
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <header id="header" role="banner">
+    <a href="https://colinjanoshegyi.com/" class="header-logo">Colin</a>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="https://colinjanoshegyi.com/about/">About</a>
+      <a href="https://colinjanoshegyi.com/#work">Work</a>
+      <a href="https://colinjanoshegyi.com/#contact" class="cta-btn">Work With Me</a>
+    </nav>
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <nav id="mobileMenu" aria-label="Mobile navigation" inert>
+    <a href="https://colinjanoshegyi.com/about/" class="mobile-menu-link">About</a>
+    <a href="https://colinjanoshegyi.com/#work" class="mobile-menu-link">Work</a>
+    <a href="https://colinjanoshegyi.com/#projects" class="mobile-menu-link">Projects</a>
+    <a href="https://colinjanoshegyi.com/works/notesandthoughts/" class="mobile-menu-link">Notes and Thoughts</a>
+    <a href="https://colinjanoshegyi.com/#contact" class="mobile-menu-link mobile-menu-cta">Work With Me</a>
+  </nav>
+
+  <!-- ARTICLE HEADER -->
+  <header class="article-header">
+    <div class="article-header-inner">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="https://colinjanoshegyi.com/">Home</a></li><li><a href="https://colinjanoshegyi.com/works/notesandthoughts/">Notes &amp; Thoughts</a></li><li aria-current="page">The FYP Algorithm</li></ol></nav>
+      <a href="https://colinjanoshegyi.com/works/notesandthoughts/" class="article-back">← All notes</a>
+      <p class="article-meta">
+        <span>December 20, 2026</span>
+        <span class="article-tag">Digital Culture</span>
+        <span class="article-tag">Essays</span>
+        <span class="read-time">9 min read</span>
+      </p>
+      <h1 class="article-title">
+        <span class="title-main">The FYP Algorithm:</span>
+        <span class="title-second">I Built This FYP Brick by Brick. <em>Or Did I?</em></span>
+      </h1>
+      <p class="article-subtitle">A reflection on personalized feeds, digital rabbit holes, and how algorithms might be shaping our interests more than we realize.</p>
+      <div class="header-footnote" aria-hidden="true"><span>NOTES &amp; THOUGHTS</span><span>AN ESSAY ON PERSONALIZATION</span></div>
+    </div>
+  </header>
+
+  <!-- ARTICLE BODY -->
+  <div class="article-layout">
+    <article class="article-body" id="article-content" role="main">
+      <figure class="opening-quote">
+        <div class="opening-quote-topline">
+          <span>THE PHRASE</span>
+          <span class="brick-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <blockquote>“I built this FYP brick by brick.”</blockquote>
+        <figcaption>A familiar joke about an algorithm that seems to know us a little too well.</figcaption>
+      </figure>
+
+      <p class="article-lede">You've probably seen this phrase floating around social media. Usually, it's said when someone comes across a video so oddly specific to their interests that they joke about having trained their algorithm to show them exactly what they want.</p>
+
+      <p>I've used the phrase myself. It's a funny way of acknowledging just how predictable our feeds can become. Spend enough time on the internet, and eventually it starts to feel like the algorithm knows you better than you know yourself.</p>
+
+      <p>But I've started to wonder how much credit we actually deserve for that.</p>
+
+      <p>Every like, search, follow, and video watched gives these platforms another piece of information about us. We like to think that our feeds are a reflection of our interests, carefully assembled through our own decisions.</p>
+
+      <p>Except there's a small problem with that reasoning.</p>
+
+      <p>Before we can like a video, we have to see it. Before we can follow an account, we have to discover it. And before we can decide that we're interested in something, someone has to put it in front of us.</p>
+
+      <p>We might have laid a few bricks, but the algorithm had a say in which ones we picked up in the first place, if we even know we can choose.</p>
+
+      <div class="movement-break" aria-hidden="true">* * *</div>
+
+      <h2>A Different Kind of Internet</h2>
+
+      <p>2016. The golden year of the internet, at least in my memory. The Water Bottle Challenge, Ice Bucket Challenge, Mannequin Challenge, and, of course, the Flip Bottle Challenge. You name it. I often think about that period when looking back at how the internet has changed.</p>
+
+      <p>I was in elementary school back then, and I remember how easy it was to find common ground with people. Making friends could be as simple as talking about Terraria, Minecraft, the latest One Direction song, or whatever else sixth graders happened to be interested in.</p>
+
+      <p>We watched similar YouTube videos, knew the same jokes, and listened to the same popular songs. You could bring up something that happened online and there was a reasonable chance someone else knew what you were talking about.</p>
+
+      <p>There was something quite nice about that. You didn't have to know someone particularly well to have something to talk about. Sometimes, all you needed was a shared reference to a video everyone had seen.</p>
+
+      <p>Of course, the internet wasn't the same for everyone, even then. There were already countless online communities built around different interests. But there seemed to be more moments when everyone was talking about the same thing.</p>
+
+      <p>Today, that's becoming harder to find.</p>
+
+      <p>Part of this change came from how platforms started organizing content. Instagram, for instance, moved away from its chronological feed in 2016, introducing an algorithmically ranked feed that prioritized posts based on what it thought users would want to see.</p>
+
+      <p>The idea made sense. Show people more of what they enjoy, and they'll spend more time on the platform. More time means more opportunities to show advertisements. Everyone wins, supposedly.</p>
+
+      <p>And I understand the appeal. Who wouldn't want to see more things they're interested in?</p>
+
+      <p>But somewhere along the way, Instagram started feeling less like a place to catch up with friends and more like a marketplace where everyone was trying to get something out of everyone else.</p>
+
+      <p>I remember opening the app to see what someone had for lunch, where they went on vacation, or whatever random thing they decided was worth posting that day. Now, those posts can get buried between advertisements, suggested content, and accounts I've never even heard of.</p>
+
+      <p>I still use Instagram, of course. But sometimes I wonder when it stopped feeling like the Instagram I remember.</p>
+
+      <h2>The Internet Knows What You Like. Or Does It?</h2>
+
+      <p>I remember when my Instagram algorithm went through its cute dogs phase in 2017. Almost every other post was about an adorable dog doing something ridiculous. Eventually, it moved on to something else, as algorithms tend to do.</p>
+
+      <p>It's funny how quickly these things happen. Watch a few videos about something, perhaps like a couple of posts, and suddenly your entire feed seems to have decided that this is your new personality.</p>
+
+      <p>And it's not necessarily a bad thing. I've discovered plenty of interesting things online that I probably wouldn't have come across myself.</p>
+
+      <p>But think about two people opening Instagram at exactly the same time. One might spend the next half an hour watching football highlights, while the other gets an endless stream of cooking videos. Someone else might find themselves watching political commentary or learning about some obscure historical event.</p>
+
+      <p>They're all using the same application, yet their experiences could hardly be more different.</p>
+
+      <p>This is where personalized recommendations get interesting. They don't just respond to what we're interested in. They can also influence what we become interested in.</p>
+
+      <p>Imagine coming across a video about an obscure historical event. You weren't particularly interested in history before, but something about the video catches your attention. You watch it until the end, perhaps even look for another one.</p>
+
+      <p>The algorithm picks up on this and starts recommending similar content. Before long, you're watching historical documentaries, discussions, and facts that you wouldn't have thought to search for yourself.</p>
+
+      <p>Eventually, you might genuinely develop an interest in history.</p>
+
+      <p>So, did you choose to become interested in history, or did the algorithm help get you there? Probably a bit of both, right?</p>
+
+      <p>There's a funny contradiction in all of this. We want the internet to understand us, but we also want to be surprised by it. We want to see things we're interested in, yet occasionally stumble upon something completely outside our usual interests. We want our own little corner of the internet, but we also miss having things everyone can talk about.</p>
+
+      <p>Perhaps we don't quite know what we want either.</p>
+
+      <p>And there's something else worth considering. When everything we see is increasingly tailored to our interests, we become less likely to encounter things outside them.</p>
+
+      <p>Think about all the things you haven't discovered simply because they never appeared on your feed. The music you haven't heard, the subjects you've never considered, the people whose experiences are completely different from yours.</p>
+
+      <p>You can't really miss something you never knew existed. Our curiosity plays a bigger role in this than we realize.</p>
+
+      <h2>A Little More Than Just Scrolling</h2>
+
+      <p>I don't think recommendation algorithms are inherently bad. Spotify's Discover Weekly, for example, is something I'm genuinely grateful for. I've discovered music I probably would never have found otherwise.</p>
+
+      <p>Personalization can be wonderful when it introduces us to things we end up loving. The problem, I think, is how easily that experience can turn into mindless consumption.</p>
+
+      <p>I've lost count of how many times I've opened Instagram for a quick scroll, only to realize that an hour has passed. The funny thing is that I can barely remember what I've just watched. There might have been a funny video, an interesting fact, or a cat doing something ridiculous. But beyond a handful of posts, most of it disappears almost immediately.</p>
+
+      <p>Somehow, I've managed to spend an hour consuming content without having much to show for it.</p>
+
+      <p>Perhaps it's just human nature. We're curious creatures, and discovering something new gives us a little satisfaction. There's always another thing to learn, another joke to laugh at, or another video that might be worth watching. And when the next interesting thing is always one swipe away, why stop?</p>
+
+      <p>Sometimes I wonder whether we've become so accustomed to being entertained that we've forgotten what it feels like to actually be interested in something.</p>
+
+      <p>There's a distinction between the two, I think. An algorithm can become remarkably good at predicting what will keep us watching. It can recognize patterns in our behavior, identify our preferences, and recommend things with an almost unsettling level of accuracy.</p>
+
+      <p class="article-pull">But knowing what catches our attention isn't quite the same as knowing what deserves it.</p>
+
+      <p>A video might keep me entertained for thirty seconds. That doesn't necessarily mean it was worth those thirty seconds.</p>
+
+      <p>And the platforms make it remarkably easy to keep going. Infinite scrolling means there's no natural stopping point. Autoplay means we don't even have to decide whether we want to watch another video. One leads to another, and before we know it, we've spent an evening consuming things we never intended to look for.</p>
+
+      <p>Of course, we could always put our phones down. Nobody is physically forcing us to keep scrolling. But when platforms are designed to make continuing effortless, I think it's worth asking whether we're really making a conscious choice every time we stay.</p>
+
+      <p>I suppose that's what concerns me more than the amount of time we spend online. It's how little of that time we sometimes seem to get back. We can spend an entire evening watching hundreds of videos and still struggle to remember what any of them were about.</p>
+
+      <p>There's something rather strange about having access to more information and entertainment than any generation before us, yet finding ourselves with so little to say about what we've just consumed.</p>
+
+      <h2>So, Who Is Building Whom?</h2>
+
+      <p>I suppose there's nothing particularly wrong with enjoying a personalized feed. I enjoy mine as much as anyone else. It's convenient, entertaining, and occasionally introduces me to things I end up appreciating.</p>
+
+      <p>Still, I sometimes wonder how different my interests might be if I hadn't been introduced to certain things in the first place.</p>
+
+      <p>Would "Home" by Edward Sharpe &amp; The Magnetic Zeros have topped my Spotify Wrapped for three years in a row? Would I have developed an interest in search engine optimization, paleontology, or even the marketing behind the success of Barbenheimer? And would I really spend so much of my free time rewatching The Office?</p>
+
+      <p>There's no real way of knowing. Some of these interests might have found their way into my life regardless. Others might have passed me by entirely.</p>
+
+      <p>Our interests have always been shaped by the people we meet, the things we experience, and the environments we grow up in. Algorithms have simply become another part of that environment.</p>
+
+      <p>Perhaps that's what makes this relationship so difficult to untangle. We influence what we see, and what we see influences us in return.</p>
+
+      <p>So, when we say we've built our FYP brick by brick, perhaps it's worth asking how many of those bricks we actually chose ourselves.</p>
+
+      <div class="article-tags">
+        <span class="article-tags-label">Topics —</span>
+        <a href="https://colinjanoshegyi.com/works/notesandthoughts/">Digital Culture</a>
+        <a href="https://colinjanoshegyi.com/works/notesandthoughts/">Technology</a>
+        <a href="https://colinjanoshegyi.com/works/notesandthoughts/">Essays</a>
+      </div>
+
+      <nav class="article-nav" aria-label="Post navigation">
+        <a href="https://colinjanoshegyi.com/works/notesandthoughts/" class="article-nav-link">
+          <span class="article-nav-label">← Back</span>
+          <span class="article-nav-title">All notes</span>
+        </a>
+      </nav>
+    </article>
+  </div>
+
+  <footer role="contentinfo">
+    <p>© 2026 Colin John (Janoshegyi). All rights reserved.</p>
+    <p><a href="https://colinjanoshegyi.com/">← Back to main site</a></p>
+  </footer>
+
+  <script>
+    (() => {
+      const progress = document.getElementById('progress');
+      const header = document.getElementById('header');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      const updateScrollUI = () => {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percentage = scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
+        progress.style.width = `${Math.min(100, Math.max(0, percentage))}%`;
+        header.classList.toggle('scrolled', window.scrollY > 36);
+      };
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      window.addEventListener('resize', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // Keep touch scrolling native. Lenis is reserved for fine-pointer desktop devices.
+      let lenis = null;
+      if (finePointer && !reduceMotion && window.Lenis) {
+        lenis = new Lenis({
+          duration: 1.15,
+          easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          smoothTouch: false
+        });
+        const raf = time => {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        };
+        requestAnimationFrame(raf);
+      }
+
+      // Match the homepage's hamburger menu on mobile.
+      const mobileToggle = document.getElementById('mobileMenuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      const closeMobileMenu = () => {
+        mobileMenu.classList.remove('open');
+        mobileToggle.classList.remove('active');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        mobileToggle.setAttribute('aria-label', 'Open navigation menu');
+        mobileMenu.setAttribute('inert', '');
+        document.body.classList.remove('menu-open');
+        if (lenis) lenis.start();
+      };
+
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        mobileToggle.classList.toggle('active', isOpen);
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+        mobileToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        if (isOpen) {
+          mobileMenu.removeAttribute('inert');
+          document.body.classList.add('menu-open');
+          if (lenis) lenis.stop();
+        } else {
+          closeMobileMenu();
+        }
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      document.addEventListener('click', event => {
+        if (mobileMenu.classList.contains('open') &&
+            !mobileMenu.contains(event.target) &&
+            !mobileToggle.contains(event.target)) {
+          closeMobileMenu();
+        }
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && mobileMenu.classList.contains('open')) {
+          closeMobileMenu();
+          mobileToggle.focus();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 680 && mobileMenu.classList.contains('open')) {
+          closeMobileMenu();
+        }
+      }, { passive: true });
+
+      if (finePointer) {
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let ringX = mouseX;
+        let ringY = mouseY;
+
+        window.addEventListener('mousemove', event => {
+          mouseX = event.clientX;
+          mouseY = event.clientY;
+        }, { passive: true });
+
+        const animateCursor = () => {
+          dot.style.left = `${mouseX}px`;
+          dot.style.top = `${mouseY}px`;
+          ringX += (mouseX - ringX) * .11;
+          ringY += (mouseY - ringY) * .11;
+          ring.style.left = `${ringX}px`;
+          ring.style.top = `${ringY}px`;
+          requestAnimationFrame(animateCursor);
+        };
+        requestAnimationFrame(animateCursor);
+
+        document.addEventListener('mouseover', event => {
+          const target = event.target;
+          if (target instanceof Element) {
+            ring.classList.toggle('hover', Boolean(target.closest('a, button')));
+          }
+        });
+      }
+
+      if (window.gsap && !reduceMotion) {
+        gsap.from('.article-back', { opacity: 0, x: -8, duration: .7, ease: 'power3.out', delay: .12 });
+        gsap.from('.article-meta', { opacity: 0, y: 8, duration: .7, ease: 'power3.out', delay: .22 });
+        gsap.from('.title-main', { opacity: 0, y: 20, duration: .95, ease: 'power3.out', delay: .3 });
+        gsap.from('.title-second', { opacity: 0, y: 16, duration: .9, ease: 'power3.out', delay: .42 });
+        gsap.from('.article-subtitle', { opacity: 0, y: 12, duration: .8, ease: 'power3.out', delay: .52 });
+      }
+    })();
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://colinjanoshegyi.com/works/notesandthoughts/blog/the-fyp-algorithm-i-built-this-fyp-brick-by-brick#article",
+      "headline": "The FYP Algorithm: I Built This FYP Brick by Brick. Or Did I?",
+      "description": "A reflection on personalized feeds, digital rabbit holes, and how algorithms might be shaping our interests more than we realize.",
+      "image": "https://colinjanoshegyi.com/assets/preview.png",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "timeRequired": "PT9M",
+      "author": {
+        "@id": "https://colinjanoshegyi.com/#person"
+      },
+      "publisher": {
+        "@id": "https://colinjanoshegyi.com/#person"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://colinjanoshegyi.com/works/notesandthoughts/blog/the-fyp-algorithm-i-built-this-fyp-brick-by-brick"
+      },
+      "isPartOf": {
+        "@id": "https://colinjanoshegyi.com/works/notesandthoughts/#blog"
+      },
+      "articleSection": "Digital Culture",
+      "keywords": [
+        "FYP algorithm",
+        "personalized feeds",
+        "recommendation algorithms",
+        "social media",
+        "digital culture",
+        "digital rabbit holes",
+        "algorithmic feeds",
+        "online interests",
+        "attention",
+        "personal essay"
+      ],
+      "wordCount": 1755,
+      "inLanguage": "en-US",
+      "breadcrumb": {
+        "@id": "https://colinjanoshegyi.com/works/notesandthoughts/blog/the-fyp-algorithm-i-built-this-fyp-brick-by-brick#breadcrumb"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://colinjanoshegyi.com/#person",
+      "name": "Colin John",
+      "alternateName": [
+        "Colin Janoshegyi",
+        "Colin John Janoshegyi"
+      ],
+      "description": "Writer, SEO specialist, and Business Administration graduate.",
+      "sameAs": [
+        "https://colinjanoshegyi.com/",
+        "https://www.linkedin.com/in/colin-john/",
+        "https://github.com/Janoshegyi",
+        "https://www.goodreads.com/janoshegyi"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://colinjanoshegyi.com/works/notesandthoughts/blog/the-fyp-algorithm-i-built-this-fyp-brick-by-brick#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://colinjanoshegyi.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Notes & Thoughts",
+          "item": "https://colinjanoshegyi.com/works/notesandthoughts/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The FYP Algorithm",
+          "item": "https://colinjanoshegyi.com/works/notesandthoughts/blog/the-fyp-algorithm-i-built-this-fyp-brick-by-brick"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://colinjanoshegyi.com/#website",
+    "url": "https://colinjanoshegyi.com/",
+    "name": "Colin John",
+    "alternateName": "Colin Janoshegyi",
+    "publisher": { "@id": "https://colinjanoshegyi.com/#person" },
+    "inLanguage": "en"
+  }
+  </script>
+
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8911af05a9fa40d5af9509ee831049a6","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
