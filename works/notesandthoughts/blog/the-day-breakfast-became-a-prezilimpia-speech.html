@@ -289,6 +289,13 @@
     }
   .mobile-menu-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:40px;height:40px;padding:0;background:transparent;border:0;cursor:pointer;position:relative;z-index:600}.mobile-menu-toggle span{display:block;width:22px;height:1.5px;background:var(--ink,var(--ph-ink,#111));transition:transform .35s ease,opacity .25s ease}.mobile-menu-toggle.active span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}.mobile-menu-toggle.active span:nth-child(2){opacity:0}.mobile-menu-toggle.active span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}#mobileMenu{position:fixed;top:0;left:0;right:0;z-index:450;display:flex;flex-direction:column;padding:96px 6vw 2.25rem;background:var(--paper,var(--white,#fff));border-bottom:1px solid var(--border,rgba(17,17,17,.09));box-shadow:0 12px 32px rgba(17,17,17,.08);transform:translateY(-100%);visibility:hidden;pointer-events:none;transition:transform .55s ease,visibility 0s linear .55s}#mobileMenu.open{transform:translateY(0);visibility:visible;pointer-events:auto;transition:transform .55s ease,visibility 0s}.mobile-menu-link{padding:1.1rem 0;border-bottom:1px solid var(--border,rgba(17,17,17,.09));color:var(--ink,var(--ph-ink,#111));font-family:var(--sans,var(--site-sans,system-ui,sans-serif));font-size:1rem;font-weight:300;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}.mobile-menu-link:nth-last-of-type(2){border-bottom:0}.mobile-menu-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:1.5rem;padding:1rem 1.5rem;border:0;border-radius:100px;background:var(--ink,var(--ph-ink,#111));color:var(--white,#fff)!important;font-size:.8rem;letter-spacing:.14em}html.menu-open,body.menu-open{overflow:hidden!important}@media(max-width:680px){#header,#site-header{height:72px;padding-inline:5vw}#header.scrolled,#site-header.scrolled{height:56px}.header-nav,.site-nav{display:none!important}.mobile-menu-toggle{display:flex}#mobileMenu{padding-top:88px}}
 </style>
+
+  <style id="mobile-menu-close-visibility-fix">
+    /* Keep the animated hamburger/X above the expanded mobile menu. */
+    body.menu-open #header {
+      z-index: 600;
+    }
+  </style>
 </head>
 <body>
 
