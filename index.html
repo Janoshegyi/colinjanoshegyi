@@ -1312,6 +1312,137 @@
       .cv-image img { max-width: 320px; }
     }
   </style>
+  <!-- Portfolio colour theme: applied before paint, with a progressive enhancement toggle. -->
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const key = 'cj-theme';
+      const system = window.matchMedia('(prefers-color-scheme: dark)');
+      let choice = null;
+      try { choice = localStorage.getItem(key); } catch (_) {}
+      if (choice !== 'light' && choice !== 'dark') choice = null;
+      const apply = () => {
+        const theme = choice || (system.matches ? 'dark' : 'light');
+        root.dataset.theme = theme;
+        const toggle = document.getElementById('themeToggle');
+        if (toggle) {
+          const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+          toggle.setAttribute('aria-label', label);
+          toggle.title = label;
+        }
+      };
+      apply();
+      document.addEventListener('DOMContentLoaded', () => {
+        const nav = document.querySelector('#header .header-nav');
+        if (!nav) return;
+        const toggle = document.createElement('button');
+        toggle.id = 'themeToggle';
+        toggle.type = 'button';
+        toggle.className = 'theme-toggle';
+        toggle.innerHTML = '<span class="theme-glyph" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 15.4A8.8 8.8 0 0 1 8.6 3.4 9 9 0 1 0 20.6 15.4Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.22-6.72-1.42 1.42m-10.6 10.6-1.42 1.42m13.44 0-1.42-1.42M6.7 6.7 5.28 5.28"/></svg></span>';
+        nav.appendChild(toggle);
+        apply();
+        toggle.addEventListener('click', () => {
+          root.classList.add('theme-animated');
+          choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem(key, choice); } catch (_) {}
+          apply();
+        });
+        const followSystem = () => { if (!choice) apply(); };
+        if (system.addEventListener) system.addEventListener('change', followSystem);
+        else if (system.addListener) system.addListener(followSystem);
+        window.addEventListener('storage', event => {
+          if (event.key !== key) return;
+          choice = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : null;
+          apply();
+        });
+      });
+    })();
+  </script>
+  <style>
+    html[data-theme="light"] { color-scheme: light; background: #fff; }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --white: #121416;
+      --near-white: #191c1e;
+      --ink: #f1ede7;
+      --mid: #b2b1ae;
+      --faint: rgba(241,237,231,.07);
+      --border: rgba(241,237,231,.15);
+      background: var(--white);
+    }
+    html[data-theme="dark"] #header.scrolled { background: rgba(18,20,22,.95); }
+    html[data-theme="dark"] #cursor-ring { border-color: rgba(241,237,231,.35); }
+    html[data-theme="dark"] #cursor-ring.hover { border-color: var(--ink); background: var(--faint); }
+    html[data-theme="dark"] #thoughts { background: #101214; border-block: 1px solid var(--border); color: var(--ink); }
+    html[data-theme="dark"] .thoughts-eyebrow { color: var(--mid); }
+    html[data-theme="dark"] #thoughts .cv-description h3 { color: var(--ink); }
+    html[data-theme="dark"] #thoughts .cv-download { color: var(--ink); }
+    html[data-theme="dark"] .pj { background: #1a1d1f; }
+    html[data-theme="dark"] .pj:hover { border-color: rgba(241,237,231,.3); }
+    html[data-theme="dark"] .pj-skill-icon, html[data-theme="dark"] .pj-stack-label { color: var(--mid); }
+    html[data-theme="dark"] .pj-mark { filter: brightness(0) invert(.9); }
+    html[data-theme="dark"] .pj-tech img[alt="Next.js"],
+    html[data-theme="dark"] .pj-tech img[alt="GitHub"],
+    html[data-theme="dark"] .pj-tech img[alt="Vercel"] { filter: invert(1); }
+    html[data-theme="dark"] .contact-btn--primary:hover { background: #d8d3ca; }
+    html[data-theme="dark"] .pj-frame { box-shadow: 0 -6px 24px rgba(0,0,0,.22); }
+
+    #header .header-nav { gap: clamp(.8rem, 2.6vw, 2.5rem); }
+    #header .theme-toggle {
+      position: relative;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--mid);
+      padding: 0;
+      cursor: pointer;
+      transition: color .25s ease, background-color .25s ease, border-color .25s ease;
+    }
+    #header .theme-toggle:hover { color: var(--ink); background: var(--faint); }
+    #header .theme-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .theme-glyph { width: 20px; height: 20px; display: block; position: relative; }
+    .theme-glyph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .theme-sun { opacity: 0; transform: rotate(75deg) scale(.35); }
+    .theme-moon { opacity: 1; transform: rotate(0) scale(1); }
+    html[data-theme="dark"] .theme-sun { opacity: 1; transform: rotate(0) scale(1); }
+    html[data-theme="dark"] .theme-moon { opacity: 0; transform: rotate(-75deg) scale(.35); }
+    html.theme-animated .theme-glyph svg {
+      transition: transform .5s var(--ease-out-expo), opacity .4s ease;
+    }
+    html.theme-animated body,
+    html.theme-animated #identity,
+    html.theme-animated #thoughts,
+    html.theme-animated #contact,
+    html.theme-animated footer,
+    html.theme-animated .pj,
+    html.theme-animated .pj-visual,
+    html.theme-animated .pj-url,
+    html.theme-animated .pj-url span {
+      transition: background-color .36s ease, border-color .36s ease, color .36s ease;
+    }
+    @media (max-width: 680px) {
+      #header .header-nav { margin-left: auto; margin-right: 8px; }
+      #header .theme-toggle { width: 44px; height: 44px; flex-basis: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.theme-animated .theme-glyph svg,
+      html.theme-animated body,
+      html.theme-animated #identity,
+      html.theme-animated #thoughts,
+      html.theme-animated #contact,
+      html.theme-animated footer,
+      html.theme-animated .pj,
+      html.theme-animated .pj-visual,
+      html.theme-animated .pj-url,
+      html.theme-animated .pj-url span { transition: none !important; }
+    }
+  </style>
 </head>
 <body>
 
