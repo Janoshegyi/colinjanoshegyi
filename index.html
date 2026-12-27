@@ -1342,11 +1342,48 @@
         toggle.innerHTML = '<span class="theme-glyph" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 15.4A8.8 8.8 0 0 1 8.6 3.4 9 9 0 1 0 20.6 15.4Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.22-6.72-1.42 1.42m-10.6 10.6-1.42 1.42m13.44 0-1.42-1.42M6.7 6.7 5.28 5.28"/></svg></span>';
         nav.appendChild(toggle);
         apply();
-        toggle.addEventListener('click', () => {
-          root.classList.add('theme-animated');
-          choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
-          try { localStorage.setItem(key, choice); } catch (_) {}
-          apply();
+        let revealing = false;
+        toggle.addEventListener('click', async () => {
+          if (revealing) return;
+          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          const changeTheme = () => {
+            choice = next;
+            try { localStorage.setItem(key, choice); } catch (_) {}
+            apply();
+          };
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduceMotion || typeof document.startViewTransition !== 'function') {
+            if (!reduceMotion) root.classList.add('theme-animated');
+            changeTheme();
+            return;
+          }
+
+          // Snapshot both fully rendered themes; reveal the new one from the control.
+          const rect = toggle.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+          const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 1;
+          revealing = true;
+          root.classList.remove('theme-animated');
+          root.classList.add('theme-reveal');
+          try {
+            const transition = document.startViewTransition(changeTheme);
+            // Keep the browser's native snapshots until the custom wipe has finished.
+            await transition.ready;
+            const animation = root.animate(
+              { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+              { duration: 550, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both',
+                pseudoElement: '::view-transition-new(root)' }
+            );
+            await animation.finished;
+            await transition.finished;
+          } catch (_) {
+            // A skipped/interrupted transition must still apply the selected theme.
+            if (root.dataset.theme !== next) changeTheme();
+          } finally {
+            root.classList.remove('theme-reveal');
+            revealing = false;
+          }
         });
         const followSystem = () => { if (!choice) apply(); };
         if (system.addEventListener) system.addEventListener('change', followSystem);
@@ -1408,13 +1445,27 @@
     #header .theme-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
     .theme-glyph { width: 20px; height: 20px; display: block; position: relative; }
     .theme-glyph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .theme-sun { opacity: 0; transform: rotate(75deg) scale(.35); }
+    .theme-sun { opacity: 0; transform: rotate(90deg) scale(0); }
     .theme-moon { opacity: 1; transform: rotate(0) scale(1); }
     html[data-theme="dark"] .theme-sun { opacity: 1; transform: rotate(0) scale(1); }
-    html[data-theme="dark"] .theme-moon { opacity: 0; transform: rotate(-75deg) scale(.35); }
+    html[data-theme="dark"] .theme-moon { opacity: 0; transform: rotate(-90deg) scale(0); }
     html.theme-animated .theme-glyph svg {
-      transition: transform .5s var(--ease-out-expo), opacity .4s ease;
+      transition: transform .5s ease-out, opacity .5s ease-out;
     }
+    /* A theme reveal uses opaque old/new viewport snapshots, never a crossfade. */
+    html.theme-reveal *,
+    html.theme-reveal *::before,
+    html.theme-reveal *::after {
+      transition: none !important;
+    }
+    html.theme-reveal::view-transition-group(root),
+    html.theme-reveal::view-transition-old(root),
+    html.theme-reveal::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    html.theme-reveal::view-transition-old(root) { z-index: 1; }
+    html.theme-reveal::view-transition-new(root) { z-index: 2; }
     html.theme-animated body,
     html.theme-animated #identity,
     html.theme-animated #thoughts,
