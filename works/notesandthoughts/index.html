@@ -383,6 +383,13 @@
   <p>Written by Colin John, digital marketer and SEO specialist based in Cambodia.</p>
 
   <article>
+    <h3><a href="https://colinjanoshegyi.com/works/notesandthoughts/blog/barnacles-on-the-container-ship-of-consciousness">Barnacles on the Container Ship of Consciousness</a></h3>
+    <p>Does ranking on Google help you appear in AI search? A Chiang Mai SEO Conference reflection on AI retrieval, citations, digital legacy and being remembered.</p>
+    <time datetime="2026-12-30">30 December 2026</time>
+    <span>Tags: Personal Essay, SEO, Artificial Intelligence</span><span>Author: Colin John</span>
+  </article>
+
+  <article>
     <h3><a href="https://colinjanoshegyi.com/works/notesandthoughts/blog/the-fyp-algorithm-i-built-this-fyp-brick-by-brick">The FYP Algorithm: I Built This FYP Brick by Brick. Or Did I?</a></h3>
     <p>A reflection on personalized feeds, digital rabbit holes, and how algorithms might be shaping our interests more than we realize.</p>
     <time datetime="2026-12-20">20 December 2026</time>
@@ -491,6 +498,15 @@
 const FILTER_ORDER = ['SEO', 'Tech', 'Analysis', 'Personal'];
 
 const POSTS = [
+  {
+    title: "Barnacles on the Container Ship of Consciousness",
+    date: "2026-12-30",
+    url: "blog/barnacles-on-the-container-ship-of-consciousness",
+    tags: ["Personal Essay","SEO","Artificial Intelligence"],
+    categories: ["SEO", "Tech", "Personal"],
+    excerpt: "Does ranking on Google help you appear in AI search? A Chiang Mai SEO Conference reflection on AI retrieval, citations, digital legacy and being remembered.",
+    featured: true,
+  },
   {
     title: "The FYP Algorithm: I Built This FYP Brick by Brick. Or Did I?",
     date: "2026-12-20",
@@ -704,11 +720,44 @@ render('All');
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "@id": "https://colinjanoshegyi.com/works/notesandthoughts/blog/barnacles-on-the-container-ship-of-consciousness#article",
+      "headline": "Barnacles on the Container Ship of Consciousness",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "description": "Does ranking on Google help you appear in AI search? A Chiang Mai SEO Conference reflection on AI retrieval, citations, digital legacy and being remembered.",
+      "image": "https://colinjanoshegyi.com/assets/preview.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://colinjanoshegyi.com/#person",
+        "name": "Colin John",
+        "alternateName": "Colin Janoshegyi",
+        "url": "https://colinjanoshegyi.com/about/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://colinjanoshegyi.com/#person",
+        "name": "Colin John"
+      },
+      "articleSection": "Personal Essays",
+      "keywords": [
+        "SEO and AI search",
+        "AI search citations",
+        "AI retrieval",
+        "Google rankings",
+        "digital legacy",
+        "Chiang Mai SEO Conference",
+        "digital culture"
+      ],
+      "inLanguage": "en",
+      "url": "https://colinjanoshegyi.com/works/notesandthoughts/blog/barnacles-on-the-container-ship-of-consciousness"
+    },
+    {
+      "@type": "BlogPosting",
       "@id": "https://colinjanoshegyi.com/works/notesandthoughts/blog/the-fyp-algorithm-i-built-this-fyp-brick-by-brick#article",
       "headline": "The FYP Algorithm: I Built This FYP Brick by Brick. Or Did I?",
       "url": "https://colinjanoshegyi.com/works/notesandthoughts/blog/the-fyp-algorithm-i-built-this-fyp-brick-by-brick",
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-30",
       "description": "A reflection on personalized feeds, digital rabbit holes, and how algorithms might be shaping our interests more than we realize.",
       "image": "https://colinjanoshegyi.com/assets/preview.png",
       "author": {
@@ -834,7 +883,8 @@ render('All');
         "Analysis"
       ]
     }
-  ]
+  ],
+  "dateModified": "2026-12-30"
 }
 </script>
 <script type="application/ld+json">
