@@ -1,0 +1,135 @@
+/* Colin John – shared portfolio theme. Only pages explicitly loading this file are affected. */
+html[data-theme="light"] { color-scheme: light; background: #fff; }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --white: #121416;
+  --near-white: #191c1e;
+  --paper: #1c1e20;
+  --ink: #f1ede7;
+  --body-ink: #d6d2cc;
+  --mid: #b2b1ae;
+  --soft: #aaa7a1;
+  --faint: rgba(241,237,231,.07);
+  --border: rgba(241,237,231,.15);
+  background: var(--white);
+}
+html[data-theme="dark"] #header.scrolled { background: rgba(18,20,22,.95); }
+html[data-theme="dark"] #cursor-ring { border-color: rgba(241,237,231,.35); }
+html[data-theme="dark"] #cursor-ring.hover { border-color: var(--ink); background: var(--faint); }
+html[data-theme="dark"] .article-body p,
+html[data-theme="dark"] .article-body li,
+html[data-theme="dark"] .comparison-table td,
+html[data-theme="dark"] .info-grid dd { color: var(--body-ink); }
+html[data-theme="dark"] .project-card:hover { border-color: var(--border); }
+html[data-theme="dark"] .opening-quote { border-color: var(--border); }
+html[data-theme="dark"] .brick-mark i { background: #98938b; }
+html[data-theme="dark"] .barnacle-mark i { border-color: #98938b; }
+html[data-theme="dark"] .donut { background: conic-gradient(#e4ded5 0 88%, #575651 88% 100%); }
+html[data-theme="dark"] .legend-row, html[data-theme="dark"] .stat-callout-copy { color: var(--body-ink); }
+html[data-theme="dark"] .legend-swatch.outside { background: #e4ded5; }
+html[data-theme="dark"] .legend-swatch.inside { background: #575651; border-color: #828079; }
+html[data-theme="dark"] .axis-line, html[data-theme="dark"] .axis-tick { stroke: #8d8a83; }
+html[data-theme="dark"] .axis-zero { stroke: #aaa7a1; }
+html[data-theme="dark"] .axis-marker { stroke: #e4ded5; }
+html[data-theme="dark"] .axis-dot { fill: #e4ded5; }
+/* The Café case study retains its terracotta cover and terminal colours. */
+html[data-theme="light"][data-cj-theme-variant="case-study"] { background: #EAEAE2; }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] {
+  --paper: #171a1b; --paper-raised: #222626; --ink: #ecece3; --muted: #b0b6b6;
+  --line: #424847; --human: #8ec9a3; --human-soft: #263c30;
+  --crawler: #efa394; --crawler-soft: #402e2c; --stamp: #e2bb7d;
+  --site-border: rgba(236,236,227,.16); --site-mid: #b2b1ae;
+  --ph-white: #171a1b; --ph-ink: #f1ede7; --ph-mid: #b2b1ae; --ph-border: rgba(241,237,231,.15);
+  background: var(--paper);
+}
+html[data-theme="dark"] #site-header.scrolled { background: rgba(23,26,27,.96); }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] .article-jump a { background: var(--paper-raised); border-color: var(--line); color: var(--ink); }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] .article-jump a:hover,
+html[data-theme="dark"][data-cj-theme-variant="case-study"] .article-jump a:focus-visible { background: #333a38; border-color: var(--muted); color: var(--ink); }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] .faq-list,
+html[data-theme="dark"][data-cj-theme-variant="case-study"] .faq-item { border-color: var(--line); }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] .faq-item summary { color: var(--ink); }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] .jump-label,
+html[data-theme="dark"][data-cj-theme-variant="case-study"] .faq-item summary::after,
+html[data-theme="dark"][data-cj-theme-variant="case-study"] .faq-answer p { color: var(--muted); }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] svg [fill="#5B6169"] { fill: var(--muted); }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] svg [fill="#1C1F22"] { fill: var(--ink); }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] svg [fill="#F4F4EE"] { fill: var(--paper-raised); }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] svg [fill="#DCE7DD"] { fill: var(--human-soft); }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] svg [fill="#EDDAD5"] { fill: var(--crawler-soft); }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] svg [fill="#A83B2E"] { fill: var(--crawler); }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] svg [stroke="#1C1F22"] { stroke: var(--ink); }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] svg [stroke="#5B6169"] { stroke: var(--muted); }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] svg [stroke="#2F6F4E"] { stroke: var(--human); }
+html[data-theme="dark"][data-cj-theme-variant="case-study"] svg [stroke="#A83B2E"] { stroke: var(--crawler); }
+/* Shared control: a direct header child so it stays visible even when mobile nav is hidden. */
+#header .header-nav, #site-header .site-nav { margin-inline-start: auto; gap: clamp(.8rem,2.6vw,2.5rem); }
+#header > .theme-toggle, #site-header > .theme-toggle {
+  position: relative; flex: 0 0 42px; width:42px; height:42px;
+  display:inline-grid; place-items:center; border:1px solid var(--border,var(--ph-border));
+  border-radius:50%; background:transparent; color:var(--mid,var(--ph-mid)); padding:0;
+  margin-inline-start:clamp(.8rem,2.6vw,2.5rem); cursor:pointer;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  transition:color .2s ease,background-color .2s ease,border-color .2s ease;
+}
+#header > .theme-toggle:hover, #site-header > .theme-toggle:hover { color:var(--ink); background:var(--faint); }
+#header > .theme-toggle:focus-visible, #site-header > .theme-toggle:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+#site-header.dark:not(.scrolled) > .theme-toggle { color:#FFF7F1; border-color:rgba(255,247,241,.45); }
+#site-header.dark:not(.scrolled) > .theme-toggle:hover { background:rgba(255,247,241,.12); }
+#site-header.dark:not(.scrolled) .mobile-menu-toggle span { background:#FFF7F1; }
+.theme-glyph { width:20px; height:20px; display:block; position:relative; pointer-events:none; }
+.theme-glyph svg { position:absolute; inset:0; width:100%; height:100%; }
+.theme-sun { opacity:0; transform:rotate(90deg) scale(0); }
+.theme-moon { opacity:1; transform:rotate(0) scale(1); }
+html[data-theme="dark"] .theme-sun { opacity:1; transform:rotate(0) scale(1); }
+html[data-theme="dark"] .theme-moon { opacity:0; transform:rotate(-90deg) scale(0); }
+html.theme-animated .theme-glyph svg { transition:transform .24s cubic-bezier(.22,1,.36,1),opacity .18s ease; }
+/* On desktop, retain the original circular, opaque snapshot reveal. */
+html.theme-reveal *, html.theme-reveal *::before, html.theme-reveal *::after { transition:none !important; }
+html.theme-reveal::view-transition-group(root),
+html.theme-reveal::view-transition-old(root),
+html.theme-reveal::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
+html.theme-reveal::view-transition-old(root) { z-index:1; }
+html.theme-reveal::view-transition-new(root) { z-index:2; }
+/* Lightweight fallback/mobile: animate only the visible surfaces and text, not every node. */
+html.theme-animated body,
+html.theme-animated #header,
+html.theme-animated #site-header,
+html.theme-animated #identity,
+html.theme-animated #thoughts,
+html.theme-animated #contact,
+html.theme-animated footer,
+html.theme-animated #site-footer,
+html.theme-animated .post-featured,
+html.theme-animated .post-card,
+html.theme-animated .article-body,
+html.theme-animated .opening-quote,
+html.theme-animated .graph-block,
+html.theme-animated .stat-callout,
+html.theme-animated .pj,
+html.theme-animated .cc,
+html.theme-animated .takeaways,
+html.theme-animated figure,
+html.theme-animated .pane,
+html.theme-animated .callout,
+html.theme-animated .warn {
+  transition:background-color .20s ease-out,color .20s ease-out,border-color .20s ease-out;
+}
+@media(max-width:760px) {
+  #header > .theme-toggle, #site-header > .theme-toggle {
+    width:44px;height:44px;flex-basis:44px;margin-inline-start:auto;margin-inline-end:6px;
+  }
+  #header .header-nav, #site-header .site-nav { gap: .6rem; }
+}
+@media(max-width:680px) {
+  #header:has(.mobile-menu-toggle) .header-nav,
+  #site-header:has(.mobile-menu-toggle) .site-nav { margin:0; }
+  #header:not(:has(.mobile-menu-toggle)) > .theme-toggle { margin-inline-start:.6rem; margin-inline-end:0; }
+  #header:not(:has(.mobile-menu-toggle)) .header-nav .cta-btn { padding:.65rem .9rem; }
+  html.theme-animated #header.scrolled,
+  html.theme-animated #site-header.scrolled { backdrop-filter:none; -webkit-backdrop-filter:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #header > .theme-toggle, #site-header > .theme-toggle,
+  html.theme-animated .theme-glyph svg, html.theme-animated * { transition:none !important; }
+}
