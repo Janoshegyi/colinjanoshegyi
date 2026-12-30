@@ -1,7 +1,9 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-cj-theme-variant="case-study">
 <head>
+  <script>/* Apply the tab's preference before the first paint. */
+  (()=>{let theme='light';try{if(sessionStorage.getItem('cj-theme')==='dark')theme='dark';}catch(_){}document.documentElement.dataset.theme=theme;})();</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G99Q8NN92D"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -672,6 +674,9 @@
 
   .mobile-menu-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:40px;height:40px;padding:0;background:transparent;border:0;cursor:pointer;position:relative;z-index:600}.mobile-menu-toggle span{display:block;width:22px;height:1.5px;background:var(--ink,var(--ph-ink,#111));transition:transform .35s ease,opacity .25s ease}.mobile-menu-toggle.active span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}.mobile-menu-toggle.active span:nth-child(2){opacity:0}.mobile-menu-toggle.active span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}#mobileMenu{position:fixed;top:0;left:0;right:0;z-index:450;display:flex;flex-direction:column;padding:96px 6vw 2.25rem;background:var(--paper,var(--white,#fff));border-bottom:1px solid var(--border,rgba(17,17,17,.09));box-shadow:0 12px 32px rgba(17,17,17,.08);transform:translateY(-100%);visibility:hidden;pointer-events:none;transition:transform .55s ease,visibility 0s linear .55s}#mobileMenu.open{transform:translateY(0);visibility:visible;pointer-events:auto;transition:transform .55s ease,visibility 0s}.mobile-menu-link{padding:1.1rem 0;border-bottom:1px solid var(--border,rgba(17,17,17,.09));color:var(--ink,var(--ph-ink,#111));font-family:var(--sans,var(--site-sans,system-ui,sans-serif));font-size:1rem;font-weight:300;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}.mobile-menu-link:nth-last-of-type(2){border-bottom:0}.mobile-menu-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:1.5rem;padding:1rem 1.5rem;border:0;border-radius:100px;background:var(--ink,var(--ph-ink,#111));color:var(--white,#fff)!important;font-size:.8rem;letter-spacing:.14em}html.menu-open,body.menu-open{overflow:hidden!important}@media(max-width:680px){#header,#site-header{height:72px;padding-inline:5vw}#header.scrolled,#site-header.scrolled{height:56px}.header-nav,.site-nav{display:none!important}.mobile-menu-toggle{display:flex}#mobileMenu{padding-top:88px}}
 </style>
+
+  <link rel="stylesheet" href="/assets/cj-theme.css">
+  <script defer src="/assets/cj-theme.js"></script>
 </head>
 <body>
 
@@ -685,6 +690,7 @@
     <a href="https://colinjanoshegyi.com/#work">Work</a>
     <a href="https://colinjanoshegyi.com/#contact" class="site-cta">Work With Me</a>
   </nav>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><span class="theme-glyph" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 15.4A8.8 8.8 0 0 1 8.6 3.4 9 9 0 1 0 20.6 15.4Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.22-6.72-1.42 1.42m-10.6 10.6-1.42 1.42m13.44 0-1.42-1.42M6.7 6.7 5.28 5.28"/></svg></span></button>
 <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button></header>
 <nav id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true" inert><a href="https://colinjanoshegyi.com/about/" class="mobile-menu-link">About</a><a href="https://colinjanoshegyi.com/#work" class="mobile-menu-link">Work</a><a href="https://colinjanoshegyi.com/#projects" class="mobile-menu-link">Projects</a><a href="https://colinjanoshegyi.com/works/notesandthoughts/" class="mobile-menu-link">Notes and Thoughts</a><a href="https://colinjanoshegyi.com/#contact" class="mobile-menu-link mobile-menu-cta">Work With Me</a></nav>
 
