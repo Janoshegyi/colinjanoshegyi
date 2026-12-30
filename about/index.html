@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>/* Apply the tab's preference before the first paint. */
+  (()=>{let theme='light';try{if(sessionStorage.getItem('cj-theme')==='dark')theme='dark';}catch(_){}document.documentElement.dataset.theme=theme;})();</script>
   <script>document.documentElement.classList.add('js');</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G99Q8NN92D"></script>
   <script>
@@ -230,89 +232,7 @@
     }
   </style>
   <!-- Portfolio colour theme: applied before paint, with a progressive enhancement toggle. -->
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const key = 'cj-theme';
-      const system = window.matchMedia('(prefers-color-scheme: dark)');
-      let choice = null;
-      try { choice = localStorage.getItem(key); } catch (_) {}
-      if (choice !== 'light' && choice !== 'dark') choice = null;
-      const apply = () => {
-        const theme = choice || (system.matches ? 'dark' : 'light');
-        root.dataset.theme = theme;
-        const toggle = document.getElementById('themeToggle');
-        if (toggle) {
-          const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
-          toggle.setAttribute('aria-label', label);
-          toggle.title = label;
-        }
-      };
-      apply();
-      document.addEventListener('DOMContentLoaded', () => {
-        const nav = document.querySelector('#header .header-nav');
-        if (!nav) return;
-        const toggle = document.createElement('button');
-        toggle.id = 'themeToggle';
-        toggle.type = 'button';
-        toggle.className = 'theme-toggle';
-        toggle.innerHTML = '<span class="theme-glyph" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 15.4A8.8 8.8 0 0 1 8.6 3.4 9 9 0 1 0 20.6 15.4Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.22-6.72-1.42 1.42m-10.6 10.6-1.42 1.42m13.44 0-1.42-1.42M6.7 6.7 5.28 5.28"/></svg></span>';
-        nav.appendChild(toggle);
-        apply();
-        let revealing = false;
-        toggle.addEventListener('click', async () => {
-          if (revealing) return;
-          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-          const changeTheme = () => {
-            choice = next;
-            try { localStorage.setItem(key, choice); } catch (_) {}
-            apply();
-          };
-          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (reduceMotion || typeof document.startViewTransition !== 'function') {
-            if (!reduceMotion) root.classList.add('theme-animated');
-            changeTheme();
-            return;
-          }
-
-          // Snapshot both fully rendered themes; reveal the new one from the control.
-          const rect = toggle.getBoundingClientRect();
-          const x = rect.left + rect.width / 2;
-          const y = rect.top + rect.height / 2;
-          const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 1;
-          revealing = true;
-          root.classList.remove('theme-animated');
-          root.classList.add('theme-reveal');
-          try {
-            const transition = document.startViewTransition(changeTheme);
-            // Keep the browser's native snapshots until the custom wipe has finished.
-            await transition.ready;
-            const animation = root.animate(
-              { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-              { duration: 550, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both',
-                pseudoElement: '::view-transition-new(root)' }
-            );
-            await animation.finished;
-            await transition.finished;
-          } catch (_) {
-            // A skipped/interrupted transition must still apply the selected theme.
-            if (root.dataset.theme !== next) changeTheme();
-          } finally {
-            root.classList.remove('theme-reveal');
-            revealing = false;
-          }
-        });
-        const followSystem = () => { if (!choice) apply(); };
-        if (system.addEventListener) system.addEventListener('change', followSystem);
-        else if (system.addListener) system.addListener(followSystem);
-        window.addEventListener('storage', event => {
-          if (event.key !== key) return;
-          choice = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : null;
-          apply();
-        });
-      });
-    })();
-  </script>
+  
   <style>
     html[data-theme="light"] { color-scheme: light; background: #fff; }
     html[data-theme="dark"] {
@@ -339,52 +259,7 @@
     html[data-theme="dark"] { --terra: #e09578; --terra-d: #e09578; }
     #mobileMenu { visibility: hidden; transition: transform .36s var(--ease-out-expo), visibility 0s .36s; }
     #mobileMenu.open { visibility: visible; transition-delay: 0s; }
-    #header .header-nav { gap: clamp(.8rem, 2.6vw, 2.5rem); }
-    #header .theme-toggle {
-      position: relative;
-      flex: 0 0 42px;
-      width: 42px;
-      height: 42px;
-      display: inline-grid;
-      place-items: center;
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      background: transparent;
-      color: var(--mid);
-      padding: 0;
-      cursor: pointer;
-      transition: color .25s ease, background-color .25s ease, border-color .25s ease;
-    }
-    #header .theme-toggle:hover { color: var(--ink); background: var(--faint); }
-    #header .theme-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-    .theme-glyph { width: 20px; height: 20px; display: block; position: relative; }
-    .theme-glyph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .theme-sun { opacity: 0; transform: rotate(90deg) scale(0); }
-    .theme-moon { opacity: 1; transform: rotate(0) scale(1); }
-    html[data-theme="dark"] .theme-sun { opacity: 1; transform: rotate(0) scale(1); }
-    html[data-theme="dark"] .theme-moon { opacity: 0; transform: rotate(-90deg) scale(0); }
-    html.theme-animated .theme-glyph svg {
-      transition: transform .5s ease-out, opacity .5s ease-out;
-    }
-    /* A theme reveal uses opaque old/new viewport snapshots, never a crossfade. */
-    html.theme-reveal *,
-    html.theme-reveal *::before,
-    html.theme-reveal *::after {
-      transition: none !important;
-    }
-    html.theme-reveal::view-transition-group(root),
-    html.theme-reveal::view-transition-old(root),
-    html.theme-reveal::view-transition-new(root) {
-      animation: none;
-      mix-blend-mode: normal;
-    }
-    html.theme-reveal::view-transition-old(root) { z-index: 1; }
-    html.theme-reveal::view-transition-new(root) { z-index: 2; }
-    @media (max-width:680px) {
-      #header .header-nav { margin-left:auto; margin-right:8px; }
-      #header .theme-toggle { width:44px; height:44px; flex-basis:44px; }
-    }
-  </style>
+    </style>
 
   <style>
     /* A quiet transition between portfolio pages; no navigation interception. */
@@ -408,6 +283,9 @@
       #cursor-dot, #cursor-ring { display: none; }
     }
   </style>
+
+  <link rel="stylesheet" href="/assets/cj-theme.css">
+  <script defer src="/assets/cj-theme.js"></script>
 </head>
 <body>
 
@@ -422,6 +300,7 @@
       <a href="https://colinjanoshegyi.com/#work">Work</a>
       <a href="https://colinjanoshegyi.com/#contact" class="cta-btn" aria-label="Work with me">Work With Me</a>
     </nav>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><span class="theme-glyph" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 15.4A8.8 8.8 0 0 1 8.6 3.4 9 9 0 1 0 20.6 15.4Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.22-6.72-1.42 1.42m-10.6 10.6-1.42 1.42m13.44 0-1.42-1.42M6.7 6.7 5.28 5.28"/></svg></span></button>
     <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
